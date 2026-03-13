@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>maimai DX - Area Bermain</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Exo+2:wght@400;700;900&display=swap');
+        
+        body {
+            font-family: 'Exo 2', sans-serif;
+            background-color: #001a33;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        /* maimai Circular Glow Effect */
+        .ring-glow {
+            box-shadow: 0 0 20px rgba(0, 191, 255, 0.6), inset 0 0 20px rgba(0, 191, 255, 0.4);
+            border: 4px solid #00bfff;
+        }
+
+        .dx-gradient {
+            background: linear-gradient(135deg, #00bfff 0%, #ff8c00 100%);
+        }
+
+        .card-glass {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        /* Animation for the circular buttons */
+        @keyframes pulse-ring {
+            0% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.05); opacity: 1; }
+            100% { transform: scale(1); opacity: 0.8; }
+        }
+        .animate-ring {
+            animation: pulse-ring 2s infinite ease-in-out;
+        }
+
+        /* Rotating border effect like the machine */
+        .rotating-bg {
+            position: absolute;
+            width: 150%;
+            height: 150%;
+            background: conic-gradient(from 0deg, transparent, #00bfff, transparent, #ff8c00, transparent);
+            animation: rotate 10s linear infinite;
+            z-index: -1;
+            opacity: 0.2;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Efek Latar Belakang Berputar -->
+    <div class="fixed inset-0 flex items-center justify-center pointer-events-none">
+        <div class="rotating-bg"></div>
+    </div>
+
+    <!-- Navigasi -->
+    <nav class="p-6 flex justify-between items-center z-50">
+        <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full ring-glow bg-white flex items-center justify-center">
+                <div class="w-6 h-6 bg-blue-600 rounded-full"></div>
+            </div>
+            <span class="text-2xl font-black italic tracking-tighter">maimai <span class="text-orange-500">DX</span></span>
+        </div>
+        <div class="hidden md:flex gap-8 font-bold uppercase text-sm tracking-widest">
+            <a href="#" class="hover:text-blue-400 transition-colors">Daftar Lagu</a>
+            <a href="#" class="hover:text-blue-400 transition-colors">Peringkat</a>
+            <a href="#" class="hover:text-blue-400 transition-colors">Event</a>
+            <a href="#" class="px-4 py-1 dx-gradient rounded-full text-white">Login Aime</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <main class="flex-grow flex flex-col items-center justify-center px-4 py-12 text-center relative">
+        <!-- Lingkaran Ikonik maimai -->
+        <div class="relative mb-12">
+            <div class="w-64 h-64 md:w-80 md:h-80 rounded-full ring-glow animate-ring flex items-center justify-center bg-black/40 relative">
+                <div class="absolute inset-4 border-2 border-dashed border-white/20 rounded-full"></div>
+                <img src="https://via.placeholder.com/200x200.png?text=DX+Star" alt="[Logo maimai DX]" class="w-32 md:w-40 z-10 drop-shadow-[0_0_15px_rgba(255,255,255,0.8)]">
+            </div>
+            <!-- Tombol-tombol kecil di sekitar lingkaran -->
+            <div class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-4 w-8 h-8 bg-pink-500 rounded-lg shadow-[0_0_10px_#ec4899]"></div>
+            <div class="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-4 w-8 h-8 bg-yellow-400 rounded-lg shadow-[0_0_10px_#facc15]"></div>
+        </div>
+
+        <h1 class="text-5xl md:text-7xl font-black italic mb-4 drop-shadow-lg">
+            WAKTUNYA <span class="text-blue-400">BERMAIN!</span>
+        </h1>
+        <p class="text-lg md:text-xl max-w-2xl text-blue-100 opacity-80 mb-8 font-light">
+            Selamat datang di portal informasi maimai DX. Temukan lagu terbaru, cek rating, dan jadilah Master di setiap chart!
+        </p>
+
+        <div class="flex gap-4">
+            <button class="px-10 py-4 dx-gradient rounded-full font-black text-xl hover:scale-105 transition-transform shadow-lg shadow-blue-500/20">
+                MULAI SEKARANG
+            </button>
+        </div>
+    </main>
+
+    <!-- Music Update Section -->
+    <section class="py-16 px-6 relative">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex justify-between items-end mb-8">
+                <div>
+                    <h2 class="text-3xl font-black italic italic">LAGU TERBARU</h2>
+                    <div class="w-16 h-1 bg-orange-500 mt-2"></div>
+                </div>
+                <a href="#" class="text-blue-400 font-bold hover:underline">Lihat Semua →</a>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Music Card 1 -->
+                <div class="card-glass rounded-3xl overflow-hidden hover:-translate-y-2 transition-transform cursor-pointer group">
+                    <div class="h-48 bg-gray-800 relative">
+                        <img src="https://via.placeholder.com/300x300.png?text=Master+Difficulty" alt="[Cover Lagu]" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity">
+                        <div class="absolute top-4 right-4 bg-purple-600 px-3 py-1 rounded-full text-xs font-bold">MASTER 14+</div>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="font-bold text-lg truncate">PANDORA PARADOXX</h3>
+                        <p class="text-sm text-blue-300">Composition: Unknown</p>
+                    </div>
+                </div>
+
+                <!-- Music Card 2 -->
+                <div class="card-glass rounded-3xl overflow-hidden hover:-translate-y-2 transition-transform cursor-pointer group border-l-4 border-yellow-400">
+                    <div class="h-48 bg-gray-800 relative">
+                        <img src="https://via.placeholder.com/300x300.png?text=Expert+Song" alt="[Cover Lagu]" class="w-full h-full object-cover opacity-80">
+                        <div class="absolute top-4 right-4 bg-yellow-500 px-3 py-1 rounded-full text-xs font-bold text-black">EXPERT 12</div>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="font-bold text-lg truncate">Oshama Scramble!</h3>
+                        <p class="text-sm text-blue-300">Artist: t+pazolite</p>
+                    </div>
+                </div>
+
+                <!-- Music Card 3 -->
+                <div class="card-glass rounded-3xl overflow-hidden hover:-translate-y-2 transition-transform cursor-pointer group">
+                    <div class="h-48 bg-gray-800 relative">
+                        <img src="https://via.placeholder.com/300x300.png?text=Re:Master" alt="[Cover Lagu]" class="w-full h-full object-cover opacity-80">
+                        <div class="absolute top-4 right-4 bg-white text-blue-900 px-3 py-1 rounded-full text-xs font-bold">RE:MASTER 13+</div>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="font-bold text-lg truncate">Flower</h3>
+                        <p class="text-sm text-blue-300">Artist: DJ YOSHITAKA</p>
+                    </div>
+                </div>
+
+                <!-- Music Card 4 -->
+                <div class="card-glass rounded-3xl overflow-hidden hover:-translate-y-2 transition-transform cursor-pointer group">
+                    <div class="h-48 bg-gray-800 relative">
+                        <img src="https://via.placeholder.com/300x300.png?text=New+Song" alt="[Cover Lagu]" class="w-full h-full object-cover opacity-80">
+                        <div class="absolute top-4 right-4 bg-red-600 px-3 py-1 rounded-full text-xs font-bold">MASTER 13</div>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="font-bold text-lg truncate">B.B.K.K.B.K.K.</h3>
+                        <p class="text-sm text-blue-300">Artist: nora2r</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Area -->
+    <footer class="mt-auto py-10 border-t border-white/10 bg-black/40">
+        <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="text-center md:text-left">
+                <p class="text-blue-400 font-bold mb-1">maimai DX - Area Fan</p>
+                <p class="text-xs text-gray-500">Bukan website resmi. Dibuat untuk komunitas pecinta maimai.</p>
+            </div>
+            <div class="flex gap-6 text-sm font-bold opacity-60">
+                <a href="#" class="hover:text-orange-400 transition-colors">Twitter</a>
+                <a href="#" class="hover:text-orange-400 transition-colors">Discord</a>
+                <a href="#" class="hover:text-orange-400 transition-colors">Wiki</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
